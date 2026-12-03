@@ -73,8 +73,9 @@ jobs:
       - name: Deploy matching assets to nonprod
         env:
           ARTEFACTS_BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+          ASSETS_BUCKET_NAME: ${{ secrets.ASSETS_BUCKET_NAME }}
           ZIP_ARCHIVE: ${{ inputs.zip_archive }}
-        run: node scripts/deploy-assets.ts "$ARTEFACTS_BUCKET" "$ZIP_ARCHIVE"
+        run: node scripts/deploy-assets.ts "$ARTEFACTS_BUCKET" "$ZIP_ARCHIVE" "$ASSETS_BUCKET_NAME"
 
   update-lambda-code:
     needs: [validate, deploy-assets]

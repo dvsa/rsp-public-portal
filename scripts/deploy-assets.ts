@@ -7,7 +7,15 @@ const runCommand: RunCommand = (command, args) => execFileSync(command, args, {
   maxBuffer: 128 * 1024 * 1024,
 });
 
-function deployAssets(bucket: string, archive: string, run: RunCommand = runCommand) {
+function deployAssets(
+  bucket: string,
+  archive: string,
+  destinationBucket: string,
+  run: RunCommand = runCommand,
+) {
+  if (!destinationBucket) {
+    throw new Error('Provide a destination assets bucket');
+  }
   if (!bucket || !/^[A-Za-z0-9._-]+\.zip$/.test(archive)) {
     throw new Error('Provide an artefact bucket and a ZIP filename without a path');
   }
@@ -16,7 +24,6 @@ function deployAssets(bucket: string, archive: string, run: RunCommand = runComm
 
   const prefix = `public-portal/public-web-assets/${name}/public/`;
   const source = `s3://${bucket}/${prefix}`;
-  const destinationBucket = 'rsp-nonprod-apis-public-portal-web-assets';
   const destinationPrefix = 'public/';
   const destination = `s3://${destinationBucket}/${destinationPrefix}`;
   const aws = (...args: string[]) => run('aws', [...args, '--no-cli-pager']);
@@ -58,11 +65,13 @@ function deployAssets(bucket: string, archive: string, run: RunCommand = runComm
 }
 
 if (require.main === module) {
-  const [bucket, archive, ...rest] = process.argv.slice(2);
-  if (!bucket || !archive || rest.length) {
-    throw new Error('Usage: node deploy-assets.ts <artefact-bucket> <archive.zip>');
+  const [bucket, archive, destinationBucket, ...rest] = process.argv.slice(2);
+  if (!bucket || !archive || !destinationBucket || rest.length) {
+    throw new Error(
+      'Usage: node deploy-assets.ts <artefact-bucket> <archive.zip> <assets-bucket>',
+    );
   }
-  deployAssets(bucket, archive);
+  deployAssets(bucket, archive, destinationBucket);
 }
 
 module.exports = { deployAssets };

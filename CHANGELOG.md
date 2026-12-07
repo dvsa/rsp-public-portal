@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/dvsa/rsp-public-portal/compare/v4.2.0...v4.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* use gh secret value over static value for asset bucket ([#249](https://github.com/dvsa/rsp-public-portal/issues/249)) ([49357db](https://github.com/dvsa/rsp-public-portal/commit/49357db05c877870d1b0733d0794903df3dab3c9))
+
 ## [4.2.0](https://github.com/dvsa/rsp-public-portal/compare/v4.1.0...v4.2.0) (2026-11-23)
 
 

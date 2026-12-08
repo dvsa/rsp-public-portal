@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.2](https://github.com/dvsa/rsp-public-portal/compare/v4.2.1...v4.2.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* validate pull request titles ([#251](https://github.com/dvsa/rsp-public-portal/issues/251)) ([c212c84](https://github.com/dvsa/rsp-public-portal/commit/c212c84fb4ce4e465a5f4fd15352b110b8143eb1))
+
 ## [4.2.1](https://github.com/dvsa/rsp-public-portal/compare/v4.2.0...v4.2.1) (2026-12-07)
 
 
